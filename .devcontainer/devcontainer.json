@@ -1,0 +1,29 @@
+{
+  "name": "BetterQuest Cloudflare Dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "settings": {
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "editor.formatOnSave": true
+  },
+  "postCreateCommand": "corepack enable && npm i -g wrangler@4 vite@latest && npm ci || npm i",
+  "forwardPorts": [5173, 8787, 8788],
+  "portsAttributes": {
+    "5173": { "label": "Vite", "onAutoForward": "openBrowser" },
+    "8787": { "label": "Wrangler Dev", "onAutoForward": "openBrowser" },
+    "8788": { "label": "Pages Dev", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "cloudflare.cloudflare-vscode",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  },
+  "remoteUser": "node"
+}
