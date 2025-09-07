@@ -1,21 +1,46 @@
-name = "betterquest-pages"
-compatibility_date = "2025-08-01"
+# cloudflare-app/wrangler.toml
+name = "betterrequest-site"
+compatibility_date = "2024-06-20"
 
-# Local dev bindings (Pages dashboard bindings control production!)
+# Ensure Pages uses this for Functions/bindings
+pages_build_output_dir = "dist"
+
+# ---- Data bindings (Local dev reference; configure in Pages dashboard for prod) ----
+[[d1_databases]]
+binding = "DB"
+database_name = "betterquest"
+database_id = "82ab2f85-138c-4f3b-b254-de50d4ab42f0" # PRODUCTION binding configured in dashboard as well
+
 [[kv_namespaces]]
 binding = "BQ_HUNTS"
-id = "local-bq-hunts"
+id = "2c5feab43f2f493a9ca728b5d011881a" # PRODUCTION binding configured in dashboard
 
 [[kv_namespaces]]
 binding = "BQ_STATES"
-id = "local-bq-states"
+id = "bd1ce267af7b45c989664b371346c2a2" # PRODUCTION binding configured in dashboard
 
 [[kv_namespaces]]
 binding = "BQ_TAGS"
-id = "local-bq-tags"
+id = "7d4df2992c074e39bb8a9a001076fbb0" # PRODUCTION binding configured in dashboard
 
+[[kv_namespaces]]
+binding = "BQ_LEADS"
+id = "ad9762784c8a49da8f716f2cf36e6253"
+
+# ---- Environment variables ----
 [vars]
-APP_BASE_URL = "http://127.0.0.1:8788"
+# Runtime-only base URL used in Functions (e.g., webhooks, absolute redirects)
+APP_BASE_URL = "https://portal.betterquest.ie"
+
+# Clerk keys
+CLERK_PUBLISHABLE_KEY = "pk_live_Y2xlcmsuYmV0dGVycXVlc3QuaWUk"  # used in Functions runtime
+VITE_CLERK_PUBLISHABLE_KEY = "pk_live_Y2xlcmsuYmV0dGVycXVlc3QuaWUk"  # exposed to Vite (client build)
+
+# Feature flags
+VITE_TIER = "lite"     # frontend checks (lite | pro)
+#TIER1_LITE = "false"   # (optional) only if your backend reads this; otherwise remove it
+
+# Optional toggles
 USE_AI = "false"
 
 [observability]
